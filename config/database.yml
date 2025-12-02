@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  username: postgres
+  password: "Anu123@postgres"   
+
+development:
+  <<: *default
+  database: login_app_development
+
+test:
+  <<: *default
+  database: login_app_test
+
+production:
+  <<: *default
+  database: login_app_production
+  username: login_app_user
+  password: <%= ENV["MYAPP_DATABASE_PASSWORD"] %>
+
